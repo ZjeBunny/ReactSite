@@ -1,122 +1,40 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+import {useState} from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import TournamentCard from './components/TournamentCard';
+import RegistrationForm from './components/RegistrationForm';
+import {tournaments} from './data';
+import './App.css';
+export default function App(){const [selection,setSelection]=useState({id:'',version:0});function choose(id:string){setSelection(s=>({id,version:s.version+1}));document.getElementById('rejestracja')?.scrollIntoView({behavior:'smooth'});}
+ return (
+ <><Header/>
+ <main id="top">
+    <section className="hero">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+            <p className="eyebrow">TWÓJ NASTĘPNY RUCH</p>
+            <h1>Każdy ruch<br/>ma <em>znaczenie.</em></h1>
+            <p>Zmierz się z innymi zawodnikami, rozwijaj strategię i walcz o zwycięstwo. Znajdź swój następny turniej.</p>
+            <a className="button" href="#turnieje">Odkryj turnieje ↓</a>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <img src="./images/hero.svg" alt="Artystyczna ilustracja królewskich figur na szachownicy"/>
+    </section>
+    <section id="turnieje">
+        <p className="eyebrow">KALENDARZ ROZGRYWEK</p>
+        <div className="section-title">
+            <h2>Nadchodzące turnieje</h2>
+            <span>Liczba turniejów: {tournaments.length}</span>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="cards">{tournaments.map(t=><TournamentCard key={t.id} tournament={t} onChoose={choose}/>)}</div>
+    </section>
+    <section id="rejestracja" className="registration">
+        <div>
+            <p className="eyebrow">DOŁĄCZ DO GRY</p>
+            <h2>Zarezerwuj swoje miejsce.</h2>
+            <p>Wypełnij formularz, wybierz turniej i przygotuj się na pierwszą rundę.</p>
+            <p className="note">♟ Projekt demonstracyjny. Wpisuj wyłącznie dane testowe.</p>
         </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+        <RegistrationForm key={selection.version} selected={selection.id}/>
+    </section>
+ </main>
+<Footer/></>
+)}
